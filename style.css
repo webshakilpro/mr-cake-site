@@ -47,10 +47,13 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
 /* Header — slim, sticky */
 .site-header {
   position: sticky; top: 0; z-index: 20;
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 14px clamp(18px, 5vw, 56px);
   background: rgba(13, 11, 9, 0.92); backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(201, 162, 74, 0.28);
+}
+.header-inner {
+  width: 100%; max-width: 1380px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
 .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
 .logo-mark {
@@ -92,7 +95,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
 }
 .hero-inner {
   position: relative; display: grid; grid-template-columns: 1fr 1fr;
-  gap: clamp(28px, 5vw, 64px); align-items: center; max-width: 1180px; margin: 0 auto; width: 100%;
+  gap: clamp(28px, 5vw, 64px); align-items: center; max-width: 1380px; margin: 0 auto; width: 100%;
   flex: 1;
   padding-bottom: clamp(44px, 6vw, 72px);
 }
@@ -136,7 +139,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
 .section-dark, .section-cream { padding: clamp(56px, 8vw, 92px) clamp(18px, 5vw, 56px); }
 .section-dark { background: var(--black); color: var(--ink); }
 .section-cream { background: var(--cream); color: var(--ink-dark); }
-.section-head { max-width: 1180px; margin: 0 auto 36px; text-align: center; }
+.section-head { max-width: 1380px; margin: 0 auto 36px; text-align: center; }
 .section-head h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0 0 12px; }
 .section-head p:last-child { color: var(--muted); max-width: 40rem; margin: 0 auto; }
 .section-cream .section-head p:last-child { color: var(--muted-dark); }
@@ -144,7 +147,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
 /* Split (intro) */
 .split {
   display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px);
-  align-items: center; max-width: 1180px; margin: 0 auto;
+  align-items: center; max-width: 1380px; margin: 0 auto;
 }
 .split-copy h2 { font-size: clamp(2.4rem, 5vw, 3.6rem); margin: 0 0 16px; }
 .split-copy p { color: var(--muted-dark); margin: 0 0 26px; max-width: 30rem; }
@@ -157,7 +160,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
 /* Cards */
 .cards-3 {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
-  max-width: 1180px; margin: 0 auto;
+  max-width: 1380px; margin: 0 auto;
 }
 .cake-card {
   border-radius: var(--radius); overflow: hidden; cursor: pointer;
@@ -191,7 +194,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
 .explore-card img { aspect-ratio: 16 / 11; }
 
 /* Experience */
-.experience-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1180px; margin: 0 auto; }
+.experience-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1380px; margin: 0 auto; }
 .experience-item { border-top: 1px solid var(--line-dark); padding-top: 20px; }
 .experience-big { font-family: var(--serif); font-size: 2.4rem; font-weight: 600; color: #8a6a1f; margin: 0 0 8px; }
 .experience-item h3 { margin: 0 0 8px; font-size: 1.35rem; }
@@ -199,7 +202,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
 
 /* Order — professional two-column panel: contact left, form right */
 .order-inner {
-  max-width: 1180px; margin: 0 auto;
+  max-width: 1380px; margin: 0 auto;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   column-gap: clamp(28px, 4vw, 56px); row-gap: 10px; align-items: start;
   background: linear-gradient(135deg, #241a0d 0%, #171310 55%, rgba(0, 0, 0, 0.45) 100%);
