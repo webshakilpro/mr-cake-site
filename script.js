@@ -1,11 +1,4 @@
 /* ============================================================
-   ORDER RECIPIENT (email fallback only) — the "Send by email
-   instead" option opens the customer's email app addressed to
-   this address. The primary order route is WhatsApp (below).
-   ============================================================ */
-const ORDER_EMAIL = "devshakilofficial@gmail.com";
-
-/* ============================================================
    DUMMY DATA — EDIT HERE (single place)
    Prices and the address below are DUMMY, not real.
    Phone and email are Shakil's real portfolio contact details.
@@ -260,8 +253,7 @@ const PHOTOS = {
   // Order form — opens WhatsApp with the order prefilled,
   // addressed to Shakil via the WhatsApp number in DUMMY_DATA.
   // Nothing is delivered until the customer taps Send in
-  // WhatsApp. The email fallback (below) opens the customer's
-  // email app addressed to ORDER_EMAIL instead.
+  // WhatsApp.
   // (No API key, backend or form service is used.)
   var form = document.getElementById("order-form");
   var statusEl = document.getElementById("form-status");
@@ -299,23 +291,5 @@ const PHOTOS = {
       window.open(url, "_blank", "noopener");
       if (statusEl) statusEl.textContent = "Opening WhatsApp with your order addressed to Shakil — please tap Send in WhatsApp to send it. Nothing is delivered until you do.";
     });
-    var emailBtn = document.getElementById("email-order-btn");
-    if (emailBtn) {
-      emailBtn.addEventListener("click", function () {
-        var d = orderDetails();
-        if (!validOrder(d)) return;
-        var subject = "Mr Cake order — " + d.cake;
-        var body = [
-          "Name: " + (d.name || "(not given)"),
-          "Phone or email: " + d.contact,
-          "Cake: " + d.cake,
-          "Message: " + (d.message || "(none)")
-        ].join("\n");
-        window.location.href = "mailto:" + ORDER_EMAIL
-          + "?subject=" + encodeURIComponent(subject)
-          + "&body=" + encodeURIComponent(body);
-        if (statusEl) statusEl.textContent = "Opening your email app with the order addressed to Shakil — please send it from there. Nothing is sent automatically from this page.";
-      });
-    }
   }
 })();
