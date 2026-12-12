@@ -12,28 +12,52 @@ const DUMMY_DATA = {
     address: "123 Dummy Street, Example City"
   },
   cakes: [
-    { key: "chocolate",   name: "Chocolate Truffle", tagline: "Deep, dark and impossibly smooth.", desc: "Layers of rich chocolate sponge, silky ganache and a slow, glossy finish.", price: "৳850" },
-    { key: "vanilla",     name: "Vanilla Dream",     tagline: "Soft, golden and light as air.",      desc: "Soft vanilla sponge, light cream and a warm golden glow.",                          price: "৳750" },
-    { key: "strawberry",  name: "Strawberry Bliss",  tagline: "Bright, fresh and berry-sweet.",     desc: "Fresh strawberries, sweet cream and a bright, berry-pink finish.",               price: "৳800" },
-    { key: "redvelvet",   name: "Red Velvet",        tagline: "Velvety, bold and made to celebrate.", desc: "Velvety red layers and smooth cream cheese frosting, made for celebrations.",   price: "৳900" },
-    { key: "blackforest", name: "Black Forest",      tagline: "Dark, dramatic and cherry-rich.",     desc: "Dark chocolate, cherries and cream — a classic, with a dramatic edge.",          price: "৳950" },
-    { key: "icecream",    name: "Ice Cream Cake",    tagline: "Cool, creamy and refreshing.",       desc: "Cool, creamy and refreshing — ice cream and cake in one frozen slice.",         price: "৳700" }
+    { key: "chocolate",   name: "Chocolate Truffle", tagline: "Deep, dark and impossibly smooth.", desc: "Deep chocolate sponge, silky ganache, pure comfort in every bite.", price: "৳850" },
+    { key: "vanilla",     name: "Vanilla Dream",     tagline: "Soft, golden and light as air.",      desc: "Soft vanilla sponge, light cream and a warm golden glow.",          price: "৳750" },
+    { key: "strawberry",  name: "Strawberry Bliss",  tagline: "Bright, fresh and berry-sweet.",     desc: "Fresh strawberries, sweet cream and a bright, berry-pink finish.",  price: "৳800" },
+    { key: "redvelvet",   name: "Red Velvet",        tagline: "Velvety, bold and made to celebrate.", desc: "Velvety red layers and smooth cream cheese frosting, made for celebrations.", price: "৳900" },
+    { key: "blackforest", name: "Black Forest",      tagline: "Dark, dramatic and cherry-rich.",     desc: "Dark chocolate, cherries and cream — a classic, with a dramatic edge.", price: "৳950" },
+    { key: "icecream",    name: "Ice Cream Cake",    tagline: "Cool, creamy and refreshing.",       desc: "Cool, creamy and refreshing — ice cream and cake in one frozen slice.", price: "৳700" }
   ]
 };
 /* ================= end of DUMMY DATA ================= */
 
+/* ============================================================
+   PHOTOS — real Unsplash stock photographs (placeholders until
+   the client's own cake photos arrive).
+   Every URL below was checked: HTTP 200, JPEG, and its subject
+   was visually verified on 2026-12-12. Do NOT swap in
+   AI-generated images or the reference image.
+   ============================================================ */
+const PHOTOS = {
+  chocolate:   { src: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80",
+                 alt: "Chocolate Truffle cake — a whole chocolate layer cake with glossy ganache drips and piped chocolate swirls" },
+  vanilla:     { src: "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=900&q=80",
+                 alt: "Vanilla Dream cake — a white cream cake with dark chocolate ganache dripping down the sides" },
+  strawberry:  { src: "https://images.unsplash.com/photo-1542826438-bd32f43d626f?auto=format&fit=crop&w=900&q=80",
+                 alt: "Strawberry Bliss cake — a glossy cake topped with fresh strawberries" },
+  redvelvet:   { src: "https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=900&q=80",
+                 alt: "Red Velvet cake — a slice of deep-red layered cake with cream cheese frosting, with the whole cake behind it" },
+  blackforest: { src: "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=900&q=80",
+                 alt: "Black Forest cake — naked chocolate sponge layers with cream and glossy cherries on a bright white plate" },
+  icecream:    { src: "https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=900&q=80",
+                 alt: "Ice Cream Cake — a scoop of vanilla ice cream with caramel sauce pouring over chocolate cake on a black background" },
+  explore: [
+    { title: "Celebration",   desc: "Colourful layers and candles — made for birthdays.",
+      src: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=900&q=80",
+      alt: "A colourful layered celebration cake with a slice cut, on a cake stand" },
+    { title: "Berry Layers",  desc: "Fresh berries, light sponge and soft cream.",
+      src: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=900&q=80",
+      alt: "A slice of berry layered cake topped with fresh raspberries on a dark plate" },
+    { title: "Pink Party",    desc: "Pink drip, sprinkles and an ice-cream topper.",
+      src: "https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=900&q=80",
+      alt: "A pink drip celebration cake with sprinkles and an ice-cream cone topper" }
+  ]
+};
+/* ================= end of PHOTOS ================= */
+
 (function () {
   var cakes = DUMMY_DATA.cakes;
-  var index = 0;
-  var timer = null;
-
-  var titleEl = document.getElementById("hero-title");
-  var taglineEl = document.getElementById("hero-tagline");
-  var descEl = document.getElementById("hero-desc");
-  var priceEl = document.getElementById("hero-price");
-  var counterEl = document.getElementById("hero-index");
-  var labelEl = document.getElementById("stage-label");
-  var dotsEl = document.getElementById("hero-dots");
   var selectEl = document.getElementById("cake-select");
 
   // Fill prices + contacts from DUMMY_DATA (single source of truth).
@@ -46,66 +70,44 @@ const DUMMY_DATA = {
     if (DUMMY_DATA.contact[key]) el.textContent = DUMMY_DATA.contact[key];
   });
 
-  // Build hero dots.
-  cakes.forEach(function (cake, i) {
-    var dot = document.createElement("button");
-    dot.type = "button";
-    dot.setAttribute("aria-label", cake.name);
-    dot.addEventListener("click", function () { showCake(i); restartAuto(); });
-    dotsEl.appendChild(dot);
-  });
-  var dots = Array.prototype.slice.call(dotsEl.children);
-
-  function showCake(i) {
-    index = (i + cakes.length) % cakes.length;
-    var cake = cakes[index];
-    [titleEl, taglineEl, descEl].forEach(function (el) { el.classList.add("switching"); });
-    setTimeout(function () {
-      document.body.setAttribute("data-theme", cake.key);
-      titleEl.textContent = cake.name;
-      taglineEl.textContent = cake.tagline;
-      descEl.textContent = cake.desc;
-      if (priceEl) priceEl.innerHTML = cake.price + ' <span class="dummy-tag">dummy price</span>';
-      if (counterEl) counterEl.textContent = String(index + 1).padStart(2, "0");
-      if (labelEl) labelEl.textContent = cake.name;
+  function cakeCard(cake, i, withButton) {
+    var photo = PHOTOS[cake.key];
+    var article = document.createElement("article");
+    article.className = "cake-card reveal visible";
+    article.setAttribute("tabindex", "0");
+    article.setAttribute("data-cake", cake.key);
+    article.innerHTML =
+      '<img src="' + photo.src + '" alt="' + photo.alt + '" width="900" height="675" loading="lazy">' +
+      '<div class="cake-card-body">' +
+        '<p class="card-number">' + String(i + 1).padStart(2, "0") + '</p>' +
+        '<h3>' + cake.name + '</h3>' +
+        '<p>' + cake.desc + '</p>' +
+        '<p class="price">' + cake.price + ' <span class="dummy-tag">dummy price</span></p>' +
+        (withButton ? '<a class="card-btn" href="#order">Order &rarr;</a>' : '') +
+      '</div>';
+    article.addEventListener("click", function () {
       if (selectEl) selectEl.value = cake.name;
-      dots.forEach(function (d, di) { d.classList.toggle("active", di === index); });
-      [titleEl, taglineEl, descEl].forEach(function (el) { el.classList.remove("switching"); });
-    }, 180);
-  }
-
-  function restartAuto() {
-    if (timer) clearInterval(timer);
-    timer = setInterval(function () { showCake(index + 1); }, 5000);
-  }
-
-  document.getElementById("prev-cake").addEventListener("click", function () { showCake(index - 1); restartAuto(); });
-  document.getElementById("next-cake").addEventListener("click", function () { showCake(index + 1); restartAuto(); });
-
-  // Clicking a world card jumps the hero to that cake.
-  document.querySelectorAll(".world-card").forEach(function (card) {
-    card.addEventListener("click", function () {
-      var i = cakes.findIndex(function (c) { return c.key === card.getAttribute("data-cake"); });
-      if (i >= 0) { showCake(i); restartAuto(); document.getElementById("hero").scrollIntoView({ behavior: "smooth" }); }
     });
+    return article;
+  }
+
+  // Featured: first 3 cakes. Collection: all 6.
+  var featured = document.getElementById("featured-cards");
+  cakes.slice(0, 3).forEach(function (cake, i) { featured.appendChild(cakeCard(cake, i, true)); });
+  var collection = document.getElementById("collection-cards");
+  cakes.forEach(function (cake, i) { collection.appendChild(cakeCard(cake, i, true)); });
+
+  // Explore / occasion cards (not new flavours).
+  var explore = document.getElementById("explore-cards");
+  PHOTOS.explore.forEach(function (item) {
+    var article = document.createElement("article");
+    article.className = "cake-card explore-card";
+    article.innerHTML =
+      '<img src="' + item.src + '" alt="' + item.alt + '" width="900" height="619" loading="lazy">' +
+      '<div class="cake-card-body"><h3>' + item.title + '</h3><p>' + item.desc + '</p>' +
+      '<a class="card-btn" href="#order">Order for an occasion &rarr;</a></div>';
+    explore.appendChild(article);
   });
-
-  // Initial state + auto-cycle.
-  showCake(0);
-  restartAuto();
-
-  // Parallax tilt on the hero cake (mouse move, desktop only).
-  var stage = document.getElementById("hero-stage");
-  var scene = document.getElementById("cake-scene");
-  if (stage && scene && window.matchMedia("(pointer: fine)").matches) {
-    stage.addEventListener("mousemove", function (e) {
-      var r = stage.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - 0.5;
-      var y = (e.clientY - r.top) / r.height - 0.5;
-      scene.style.transform = "rotateY(" + (x * 18) + "deg) rotateX(" + (-y * 12) + "deg)";
-    });
-    stage.addEventListener("mouseleave", function () { scene.style.transform = ""; });
-  }
 
   // Scroll-reveal.
   var revealEls = document.querySelectorAll(".reveal");
@@ -114,7 +116,7 @@ const DUMMY_DATA = {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.12 });
     revealEls.forEach(function (el) { observer.observe(el); });
   } else {
     revealEls.forEach(function (el) { el.classList.add("visible"); });
