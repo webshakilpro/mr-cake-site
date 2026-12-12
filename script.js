@@ -1,15 +1,22 @@
 /* ============================================================
+   ORDER RECIPIENT — orders from the Ready to Order form open
+   the customer's email app addressed to this address.
+   ============================================================ */
+const ORDER_EMAIL = "devshakilofficial@gmail.com";
+
+/* ============================================================
    DUMMY DATA — EDIT HERE (single place)
-   All prices and contact details below are DUMMY, not real.
-   Shakil: change a value here once and the hero price,
+   Prices and the address below are DUMMY, not real.
+   Phone and email are Shakil's real portfolio contact details.
+   Shakil: change a value here once and the
    cake-card prices and contact details on the page update.
    ============================================================ */
 const DUMMY_DATA = {
   contact: {
-    phone: "+880 1000-000000",
-    whatsapp: "+880 1000-000000",
-    email: "hello@mrcake.example",
-    address: "123 Dummy Street, Example City"
+    phone: "+8801902369754",
+    whatsapp: "+8801902369754",
+    email: "devshakilofficial@gmail.com",
+    address: "Ullapara, Sirajganj"
   },
   cakes: [
     { key: "chocolate",   name: "Chocolate Truffle", tagline: "Deep, dark and impossibly smooth.", desc: "Deep chocolate sponge, silky ganache, pure comfort in every bite.", price: "৳850" },
@@ -109,6 +116,133 @@ const PHOTOS = {
     explore.appendChild(article);
   });
 
+  // Hero slider — ONLY the image slides. The headline, subtext and
+  // buttons on the left are static and are never touched here.
+  // Right-side image track only: auto-advance, prev/next arrows,
+  // dots, and mouse-drag / touch-swipe (grab and slide).
+  // Uses the same cake order and the same verified PHOTOS as the cards.
+  var slideshowEl = document.getElementById("hero-slideshow");
+  var heroViewport = document.getElementById("hero-slides");
+  var heroTrack = document.getElementById("hero-track");
+  var heroSlides = heroTrack ? Array.prototype.slice.call(heroTrack.querySelectorAll(".hero-slide")) : [];
+  var heroDots = document.getElementById("hero-dots");
+  if (slideshowEl && heroViewport && heroTrack && heroSlides.length && heroDots) {
+    var slideCount = Math.min(heroSlides.length, cakes.length);
+    var heroIndex = 0;
+    var heroTimer = null;
+    var AUTO_MS = 4500;
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var dotBtns = [];
+    cakes.slice(0, slideCount).forEach(function (cake, i) {
+      var dotBtn = document.createElement("button");
+      dotBtn.type = "button";
+      dotBtn.setAttribute("aria-label", "Show " + cake.name);
+      dotBtn.addEventListener("click", function () { showHeroSlide(i); restartHeroTimer(); });
+      heroDots.appendChild(dotBtn);
+      dotBtns.push(dotBtn);
+    });
+    function applyHeroTransform(offsetPx) {
+      // Pixel offset: a % here would be % of the whole 6-slide
+      // track, not one slide — so use the viewport width.
+      var px = -(heroIndex * heroViewport.clientWidth) + offsetPx;
+      heroTrack.style.transform = "translateX(" + px + "px)";
+    }
+    function showHeroSlide(i, instant) {
+      heroIndex = ((i % slideCount) + slideCount) % slideCount;
+      if (instant) {
+        heroTrack.classList.add("dragging");
+        applyHeroTransform(0);
+        void heroTrack.offsetWidth;
+        heroTrack.classList.remove("dragging");
+      } else {
+        heroTrack.classList.remove("dragging");
+        applyHeroTransform(0);
+      }
+      heroSlides.forEach(function (slide, j) {
+        slide.setAttribute("aria-hidden", j === heroIndex ? "false" : "true");
+      });
+      dotBtns.forEach(function (btn, j) { btn.classList.toggle("is-active", j === heroIndex); });
+    }
+    function stopHeroTimer() { if (heroTimer) { clearInterval(heroTimer); heroTimer = null; } }
+    function startHeroTimer() {
+      if (reduceMotion) return;
+      stopHeroTimer();
+      heroTimer = setInterval(function () { showHeroSlide(heroIndex + 1); }, AUTO_MS);
+    }
+    function restartHeroTimer() { startHeroTimer(); }
+    var heroPrev = document.getElementById("hero-prev");
+    var heroNext = document.getElementById("hero-next");
+    if (heroPrev) heroPrev.addEventListener("click", function () { showHeroSlide(heroIndex - 1); restartHeroTimer(); });
+    if (heroNext) heroNext.addEventListener("click", function () { showHeroSlide(heroIndex + 1); restartHeroTimer(); });
+    slideshowEl.addEventListener("mouseenter", stopHeroTimer);
+    slideshowEl.addEventListener("mouseleave", startHeroTimer);
+    slideshowEl.addEventListener("focusin", stopHeroTimer);
+    slideshowEl.addEventListener("focusout", function (e) {
+      if (!slideshowEl.contains(e.relatedTarget)) startHeroTimer();
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stopHeroTimer(); else startHeroTimer();
+    });
+    window.addEventListener("resize", function () { showHeroSlide(heroIndex, true); });
+    // Drag / swipe: pointer events cover mouse + touch. The image
+    // follows the pointer live, then snaps to the next/previous
+    // slide past a threshold, or back to the current slide.
+    var dragStartX = 0;
+    var dragDx = 0;
+    var dragging = false;
+    var dragPointerId = null;
+    heroViewport.addEventListener("pointerdown", function (e) {
+      if (e.target.closest(".hero-arrow")) return;
+      dragging = true;
+      dragPointerId = e.pointerId;
+      dragStartX = e.clientX;
+      dragDx = 0;
+      heroTrack.classList.add("dragging");
+      stopHeroTimer();
+      try { heroViewport.setPointerCapture(e.pointerId); } catch (err) { /* no capture */ }
+    });
+    heroViewport.addEventListener("pointermove", function (e) {
+      if (!dragging || e.pointerId !== dragPointerId) return;
+      dragDx = e.clientX - dragStartX;
+      applyHeroTransform(dragDx);
+    });
+    function endHeroDrag(e) {
+      if (!dragging || (e && e.pointerId !== dragPointerId)) return;
+      dragging = false;
+      dragPointerId = null;
+      heroTrack.classList.remove("dragging");
+      var width = heroViewport.clientWidth || 1;
+      var threshold = Math.max(50, width * 0.15);
+      if (dragDx <= -threshold) showHeroSlide(heroIndex + 1);
+      else if (dragDx >= threshold) showHeroSlide(heroIndex - 1);
+      else showHeroSlide(heroIndex);
+      dragDx = 0;
+      restartHeroTimer();
+    }
+    heroViewport.addEventListener("pointerup", endHeroDrag);
+    heroViewport.addEventListener("pointercancel", endHeroDrag);
+    showHeroSlide(0, true);
+    startHeroTimer();
+  }
+
+  // Back to top + WhatsApp lift — same behaviour as the portfolio site:
+  // scroll % + progress ring, button appears after >100px scroll,
+  // WhatsApp button lifts above it.
+  window.addEventListener("scroll", function () {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? Math.round(h.scrollTop / max * 100) : 0;
+    var pctEl = document.getElementById("topPct");
+    if (pctEl) pctEl.textContent = pct + "%";
+    var ring = document.getElementById("topRing");
+    var C = 163.36;
+    if (ring) ring.style.strokeDashoffset = C - (C * pct / 100);
+    var topBtn = document.getElementById("topbtn");
+    if (topBtn) topBtn.classList.toggle("show", window.scrollY > 100);
+    var wa = document.querySelector(".wa-float");
+    if (wa) wa.classList.toggle("lifted", window.scrollY > 100);
+  });
+
   // Scroll-reveal.
   var revealEls = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
@@ -122,13 +256,34 @@ const PHOTOS = {
     revealEls.forEach(function (el) { el.classList.add("visible"); });
   }
 
-  // Placeholder order form — does not send anywhere.
+  // Order form — opens the customer's email app with an order
+  // addressed to ORDER_EMAIL. Nothing is sent automatically from
+  // this page itself; the customer sends it from their email app.
+  // (No API key, backend or form service is used.)
   var form = document.getElementById("order-form");
   var statusEl = document.getElementById("form-status");
   if (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (statusEl) statusEl.textContent = "Thanks — this is a dummy placeholder form. Real contact details (dummy for now: " + DUMMY_DATA.contact.phone + ") still need to be added before orders can be taken.";
+      var name = form.elements["name"] ? form.elements["name"].value.trim() : "";
+      var contact = form.elements["contact"] ? form.elements["contact"].value.trim() : "";
+      var cake = form.elements["cake"] ? form.elements["cake"].value : "";
+      var message = form.elements["message"] ? form.elements["message"].value.trim() : "";
+      if (!contact) {
+        if (statusEl) statusEl.textContent = "Please add your phone or email so the order can be answered.";
+        return;
+      }
+      var subject = "Mr Cake order — " + cake;
+      var body = [
+        "Name: " + (name || "(not given)"),
+        "Phone or email: " + contact,
+        "Cake: " + cake,
+        "Message: " + (message || "(none)")
+      ].join("\n");
+      window.location.href = "mailto:" + ORDER_EMAIL
+        + "?subject=" + encodeURIComponent(subject)
+        + "&body=" + encodeURIComponent(body);
+      if (statusEl) statusEl.textContent = "Opening your email app with the order addressed to Shakil — please send it from there. Nothing is sent automatically from this page.";
     });
   }
 })();

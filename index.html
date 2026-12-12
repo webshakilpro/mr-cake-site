@@ -24,11 +24,8 @@
     Black Forest       ৳950
     Ice Cream Cake     ৳700
 
-  DUMMY CONTACT (not real — Shakil will replace slowly):
-    Phone:    +880 1000-000000
-    WhatsApp: +880 1000-000000
-    Email:    hello@mrcake.example
-    Address:  123 Dummy Street, Example City
+  CONTACT: phone, email and address are Shakil's real details as supplied.
+  Address:  Ullapara, Sirajganj
 
   PHOTOS: real Unsplash stock photographs, used as placeholders
   until the client's own cake photos arrive. Each photo URL was
@@ -40,7 +37,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mr Cake — Signature Cakes</title>
-  <meta name="description" content="Mr Cake — signature cakes. Six cakes, six worlds. Placeholder draft with dummy prices and contacts.">
+  <meta name="description" content="Mr Cake — signature cakes. Six cakes, six worlds. Placeholder draft with dummy prices.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
@@ -72,13 +69,22 @@
             <a class="btn btn-outline" href="#shop">Explore Now</a>
             <a class="btn btn-gold" href="#order">Order a Cake</a>
           </div>
-          <p class="hero-note">Prices and contact details on this page are <strong>dummy placeholders</strong> — not real.</p>
+          <p class="hero-note">Prices on this page are <strong>dummy placeholders</strong> — not real.</p>
         </div>
-        <figure class="hero-photo">
-          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"
-               alt="Chocolate Truffle cake — a whole chocolate layer cake with glossy ganache drips and piped chocolate swirls"
-               width="1200" height="900" fetchpriority="high">
-          <figcaption>Chocolate Truffle &middot; <span data-price-key="chocolate">৳850 <span class="dummy-tag">dummy price</span></span></figcaption>
+        <figure class="hero-photo hero-slideshow" id="hero-slideshow">
+          <div class="hero-slides" id="hero-slides">
+            <div class="hero-track" id="hero-track">
+              <img class="hero-slide" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Chocolate Truffle cake — a whole chocolate layer cake with glossy ganache drips and piped chocolate swirls" width="900" height="675" fetchpriority="high" draggable="false">
+              <img class="hero-slide" src="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Vanilla Dream cake — a white cream cake with dark chocolate ganache dripping down the sides" width="900" height="675" loading="lazy" draggable="false">
+              <img class="hero-slide" src="https://images.unsplash.com/photo-1542826438-bd32f43d626f?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Strawberry Bliss cake — a glossy cake topped with fresh strawberries" width="900" height="675" loading="lazy" draggable="false">
+              <img class="hero-slide" src="https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Red Velvet cake — a slice of deep-red layered cake with cream cheese frosting, with the whole cake behind it" width="900" height="675" loading="lazy" draggable="false">
+              <img class="hero-slide" src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Black Forest cake — naked chocolate sponge layers with cream and glossy cherries on a bright white plate" width="900" height="675" loading="lazy" draggable="false">
+              <img class="hero-slide" src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Ice Cream Cake — a scoop of vanilla ice cream with caramel sauce pouring over chocolate cake on a black background" width="900" height="675" loading="lazy" draggable="false">
+            </div>
+            <button class="hero-arrow hero-arrow-prev" type="button" id="hero-prev" aria-label="Previous cake">&#8249;</button>
+            <button class="hero-arrow hero-arrow-next" type="button" id="hero-next" aria-label="Next cake">&#8250;</button>
+          </div>
+          <div class="hero-dots" id="hero-dots" role="group" aria-label="Cake slides"></div>
         </figure>
       </div>
       <hr class="gold-rule" aria-hidden="true">
@@ -158,22 +164,26 @@
       </div>
     </section>
 
-    <!-- ORDER / CONTACT: black, placeholder form -->
+    <!-- ORDER / CONTACT: black, order form (mailto) -->
     <section class="section-dark order" id="order" aria-labelledby="order-heading">
       <div class="order-inner reveal">
         <p class="eyebrow">Order &middot; Contact</p>
         <h2 id="order-heading">Ready to order?</h2>
-        <p class="order-note">Prices and contact details below are <strong>dummy placeholders</strong> — not real. Shakil will replace them. This form is a placeholder — it does not send anywhere yet.</p>
+        <p class="order-note">Prices below are <strong>dummy placeholders</strong> — not real. Shakil will replace them. Submitting the form opens your email app with the order addressed to Shakil — nothing is sent automatically from this page.</p>
         <ul class="dummy-contact" id="dummy-contact">
-          <li>Phone: <span data-contact="phone">+880 1000-000000</span></li>
-          <li>WhatsApp: <span data-contact="whatsapp">+880 1000-000000</span></li>
-          <li>Email: <span data-contact="email">hello@mrcake.example</span></li>
-          <li>Address: <span data-contact="address">123 Dummy Street, Example City</span></li>
+          <li>Phone: <span data-contact="phone">+8801902369754</span></li>
+          <li>WhatsApp: <span data-contact="whatsapp">+8801902369754</span></li>
+          <li>Email: <span data-contact="email">devshakilofficial@gmail.com</span></li>
+          <li>Address: <span data-contact="address">Ullapara, Sirajganj</span></li>
         </ul>
         <form class="order-form" id="order-form">
           <label>
             Your name
             <input type="text" name="name" placeholder="Your name" autocomplete="name">
+          </label>
+          <label>
+            Your phone or email
+            <input type="text" name="contact" placeholder="Your phone or email" autocomplete="email" required>
           </label>
           <label>
             Choose a cake
@@ -199,9 +209,11 @@
 
   <footer class="site-footer">
     <p><strong>Mr Cake</strong> — Signature Cakes. Six Cakes. Six Worlds.</p>
-    <p class="footer-note">Dummy contact (not real): <span data-contact="phone">+880 1000-000000</span> &middot; <span data-contact="email">hello@mrcake.example</span> &middot; <span data-contact="address">123 Dummy Street, Example City</span></p>
-    <p class="footer-note">Placeholder draft. Real prices, contact details and the client's own cake photos to be added by Shakil. Photos on this page: Unsplash stock photographs, used as placeholders.</p>
+    <p class="footer-note">Contact: <span data-contact="phone">+8801902369754</span> &middot; <span data-contact="email">devshakilofficial@gmail.com</span> &middot; <span data-contact="address">Ullapara, Sirajganj</span></p>
+    <p class="footer-note">Placeholder draft. Real prices and address, and the client's own cake photos, to be added by Shakil. Photos on this page: Unsplash stock photographs, used as placeholders.</p>
   </footer>
+
+  <a class="wa-float" href="https://wa.me/8801902369754" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a><button id="topbtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top"><svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="none" stroke="#333" stroke-width="2"/><circle id="topRing" cx="30" cy="30" r="26" fill="none" stroke="#c9a24a" stroke-width="2" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="163.36"/></svg><span class="top-center"><span class="top-arrow">↑</span><span id="topPct" class="top-pct">0%</span></span></button>
 
   <script src="script.js"></script>
 </body>
