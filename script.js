@@ -1,6 +1,7 @@
 /* ============================================================
-   ORDER RECIPIENT — orders from the Ready to Order form open
-   the customer's email app addressed to this address.
+   ORDER RECIPIENT (email fallback only) — the "Send by email
+   instead" option opens the customer's email app addressed to
+   this address. The primary order route is WhatsApp (below).
    ============================================================ */
 const ORDER_EMAIL = "devshakilofficial@gmail.com";
 
@@ -256,34 +257,65 @@ const PHOTOS = {
     revealEls.forEach(function (el) { el.classList.add("visible"); });
   }
 
-  // Order form — opens the customer's email app with an order
-  // addressed to ORDER_EMAIL. Nothing is sent automatically from
-  // this page itself; the customer sends it from their email app.
+  // Order form — opens WhatsApp with the order prefilled,
+  // addressed to Shakil via the WhatsApp number in DUMMY_DATA.
+  // Nothing is delivered until the customer taps Send in
+  // WhatsApp. The email fallback (below) opens the customer's
+  // email app addressed to ORDER_EMAIL instead.
   // (No API key, backend or form service is used.)
   var form = document.getElementById("order-form");
   var statusEl = document.getElementById("form-status");
+  function orderDetails() {
+    var name = form.elements["name"] ? form.elements["name"].value.trim() : "";
+    var contact = form.elements["contact"] ? form.elements["contact"].value.trim() : "";
+    var cake = form.elements["cake"] ? form.elements["cake"].value : "";
+    var message = form.elements["message"] ? form.elements["message"].value.trim() : "";
+    return { name: name, contact: contact, cake: cake, message: message };
+  }
+  function orderText(d) {
+    return [
+      "Hello Mr Cake, I would like to order:",
+      "",
+      "Name: " + (d.name || "(not given)"),
+      "Phone or email: " + d.contact,
+      "Cake: " + d.cake,
+      "Message: " + (d.message || "(none)")
+    ].join("\n");
+  }
+  function validOrder(d) {
+    if (!d.contact) {
+      if (statusEl) statusEl.textContent = "Please add your phone or email so the order can be answered.";
+      return false;
+    }
+    return true;
+  }
   if (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var name = form.elements["name"] ? form.elements["name"].value.trim() : "";
-      var contact = form.elements["contact"] ? form.elements["contact"].value.trim() : "";
-      var cake = form.elements["cake"] ? form.elements["cake"].value : "";
-      var message = form.elements["message"] ? form.elements["message"].value.trim() : "";
-      if (!contact) {
-        if (statusEl) statusEl.textContent = "Please add your phone or email so the order can be answered.";
-        return;
-      }
-      var subject = "Mr Cake order — " + cake;
-      var body = [
-        "Name: " + (name || "(not given)"),
-        "Phone or email: " + contact,
-        "Cake: " + cake,
-        "Message: " + (message || "(none)")
-      ].join("\n");
-      window.location.href = "mailto:" + ORDER_EMAIL
-        + "?subject=" + encodeURIComponent(subject)
-        + "&body=" + encodeURIComponent(body);
-      if (statusEl) statusEl.textContent = "Opening your email app with the order addressed to Shakil — please send it from there. Nothing is sent automatically from this page.";
+      var d = orderDetails();
+      if (!validOrder(d)) return;
+      var digits = String(DUMMY_DATA.contact.whatsapp || "").replace(/\D/g, "");
+      var url = "https://wa.me/" + digits + "?text=" + encodeURIComponent(orderText(d));
+      window.open(url, "_blank", "noopener");
+      if (statusEl) statusEl.textContent = "Opening WhatsApp with your order addressed to Shakil — please tap Send in WhatsApp to send it. Nothing is delivered until you do.";
     });
+    var emailBtn = document.getElementById("email-order-btn");
+    if (emailBtn) {
+      emailBtn.addEventListener("click", function () {
+        var d = orderDetails();
+        if (!validOrder(d)) return;
+        var subject = "Mr Cake order — " + d.cake;
+        var body = [
+          "Name: " + (d.name || "(not given)"),
+          "Phone or email: " + d.contact,
+          "Cake: " + d.cake,
+          "Message: " + (d.message || "(none)")
+        ].join("\n");
+        window.location.href = "mailto:" + ORDER_EMAIL
+          + "?subject=" + encodeURIComponent(subject)
+          + "&body=" + encodeURIComponent(body);
+        if (statusEl) statusEl.textContent = "Opening your email app with the order addressed to Shakil — please send it from there. Nothing is sent automatically from this page.";
+      });
+    }
   }
 })();
