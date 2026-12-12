@@ -84,7 +84,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
 .btn-dark { background: var(--ink-dark); color: var(--cream); }
 
 /* Hero */
-.hero { position: relative; overflow: hidden; padding: clamp(44px, 7vw, 88px) clamp(18px, 5vw, 56px) 0; }
+.hero { position: relative; overflow: hidden; padding: clamp(44px, 7vw, 88px) clamp(18px, 5vw, 56px) 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
 .hero-glow {
   position: absolute; width: 560px; height: 560px; right: 4%; top: -60px; border-radius: 50%;
   background: radial-gradient(circle, rgba(232, 200, 122, 0.28) 0%, transparent 62%);
@@ -92,7 +92,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
 }
 .hero-inner {
   position: relative; display: grid; grid-template-columns: 1fr 1fr;
-  gap: clamp(28px, 5vw, 64px); align-items: center; max-width: 1180px; margin: 0 auto;
+  gap: clamp(28px, 5vw, 64px); align-items: center; max-width: 1180px; margin: 0 auto; width: 100%;
+  flex: 1;
   padding-bottom: clamp(44px, 6vw, 72px);
 }
 .hero-copy h1 { font-size: clamp(3.2rem, 8vw, 5.8rem); margin: 0 0 16px; color: var(--ink); }
