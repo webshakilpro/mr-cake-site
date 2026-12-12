@@ -193,12 +193,68 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; let
 .section-cream .card-btn { color: #8a6a1f; }
 .explore-card img { aspect-ratio: 16 / 11; }
 
-/* Experience */
-.experience-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1380px; margin: 0 auto; }
-.experience-item { border-top: 1px solid var(--line-dark); padding-top: 20px; }
-.experience-big { font-family: var(--serif); font-size: 2.4rem; font-weight: 600; color: #8a6a1f; margin: 0 0 8px; }
-.experience-item h3 { margin: 0 0 8px; font-size: 1.35rem; }
-.experience-item p:last-child { color: var(--muted-dark); margin: 0; }
+/* Experience — premium treatment: generous whitespace, refined serif
+   headline, letter-spaced gold eyebrow with short gold rules, oversized
+   gold serif numbers, thin gold hairline above each column that grows
+   on hover, subtle gold glow on cream. Copy unchanged. */
+.experience {
+  position: relative; overflow: hidden;
+  padding: clamp(76px, 9vw, 124px) clamp(18px, 5vw, 56px);
+  background:
+    radial-gradient(760px 380px at 50% -40px, rgba(201, 162, 74, 0.18), rgba(201, 162, 74, 0) 62%),
+    radial-gradient(560px 320px at 8% 108%, rgba(201, 162, 74, 0.09), rgba(201, 162, 74, 0) 60%),
+    var(--cream);
+}
+.experience::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: repeating-linear-gradient(0deg, rgba(34, 26, 18, 0.022) 0 1px, transparent 1px 5px);
+}
+.experience .section-head { position: relative; max-width: 920px; margin: 0 auto clamp(52px, 6vw, 76px); }
+.experience .eyebrow {
+  display: flex; align-items: center; justify-content: center; gap: 20px;
+  letter-spacing: 0.36em; font-size: 0.78rem; margin-bottom: 22px;
+}
+.experience .eyebrow::before, .experience .eyebrow::after {
+  content: ""; height: 1px; width: 58px; flex: 0 0 auto;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.experience .eyebrow::after { background: linear-gradient(90deg, var(--gold), transparent); }
+.experience .section-head h2 {
+  font-size: clamp(2.9rem, 5.6vw, 4.6rem); line-height: 1.02;
+  letter-spacing: -0.01em; font-weight: 600; color: #1c1409; margin: 0;
+}
+.experience-grid {
+  position: relative; display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: clamp(28px, 4vw, 52px); max-width: 1380px; margin: 0 auto;
+}
+.experience-item {
+  position: relative; padding: 36px 8px 10px;
+  transition: transform 0.45s ease;
+}
+.experience-item::after {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: var(--line-dark);
+}
+.experience-item::before {
+  content: ""; position: absolute; top: 0; left: 0; height: 1px; width: 58px;
+  background: var(--gold); z-index: 1; transition: width 0.45s ease;
+}
+.experience-item:hover { transform: translateY(-6px); }
+.experience-item:hover::before { width: 100%; }
+.experience-big {
+  font-family: var(--serif); font-size: clamp(3.4rem, 5vw, 4.5rem); line-height: 1;
+  font-weight: 500; color: #9c7a24; margin: 0 0 20px; letter-spacing: 0;
+}
+.experience-item h3 { margin: 0 0 10px; font-size: clamp(1.45rem, 2vw, 1.7rem); letter-spacing: 0.01em; }
+.experience-item p:last-child { color: rgba(34, 26, 18, 0.68); margin: 0; font-size: 1.02rem; line-height: 1.75; }
+@media (max-width: 860px) {
+  .experience .eyebrow { gap: 14px; letter-spacing: 0.28em; }
+  .experience .eyebrow::before, .experience .eyebrow::after { width: 34px; }
+  .experience .section-head { margin-bottom: 44px; }
+  .experience-grid { gap: 8px; }
+  .experience-item { padding: 30px 2px 18px; }
+  .experience-item:hover { transform: none; }
+}
 
 /* Order — professional two-column panel: contact left, form right */
 .order-inner {
